@@ -1,12 +1,11 @@
 ---
 name: create-verification-skill
-description: "Generate a project-local verification skill that drives your app the way a user does, in any language, framework, or platform. Use for /create-verification-skill, \"make a control skill for this repo\", or when a project has no scripted way to prove UI, CLI, or service behavior."
-disable-model-invocation: true
+description: "Generate a project-local verification skill that drives your app the way a user does, in any language, framework, or platform. Use for \"make a control skill for this repo\", or when a project has no scripted way to prove UI, CLI, or service behavior."
 ---
 
 # Create a verification skill
 
-Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature as a user would, and capture evidence. This skill generates that as a project-local skill at `.cursor/skills/verify-<app>/`. The output is for the next agent. That agent reads it cold, mid-task, and has never seen the app.
+Every serious project needs a scripted way to drive the real app and prove behavior: launch it, exercise a feature as a user would, and capture evidence. This skill generates that as a project-local skill named `verify-<app>/`, placed in the project's skills folder (see below). The output is for the next agent. That agent reads it cold, mid-task, and has never seen the app.
 
 ## 1. Interview the repo
 
@@ -22,7 +21,7 @@ If the checkout does not build or start, fix that first or report it precisely. 
 
 ## 2. Generate the skill
 
-Write `.cursor/skills/verify-<app>/SKILL.md`. The frontmatter needs `name: verify-<app>` and a `description` that names the app, the surface, and when to use it. Without frontmatter the skill never registers.
+Write `<skills-folder>/verify-<app>/SKILL.md`. The skills folder is the one your agent tool reads project skills from, such as `.cursor/skills/`, `.claude/skills/`, `.opencode/skills/`, or `.agents/skills/`. If you cannot tell which one applies, ask the user. The frontmatter needs `name: verify-<app>` and a `description` that names the app, the surface, and when to use it. Without frontmatter the skill never registers.
 
 Ground every section in what the interview found. Leave no placeholders.
 
@@ -40,7 +39,7 @@ Ground every section in what the interview found. Leave no placeholders.
 
 ## 3. Seed the feature map
 
-Create `.cursor/skills/verify-<app>/features/README.md` and one file per user-facing feature. Start with the top 3 to 5, found in routes, commands, menus, or docs. Follow the shape of [`references/feature-map-example/`](references/feature-map-example/): a README index and one file per feature.
+Create `<skills-folder>/verify-<app>/features/README.md` and one file per user-facing feature. Start with the top 3 to 5, found in routes, commands, menus, or docs. Follow the shape of [`references/feature-map-example/`](references/feature-map-example/): a README index and one file per feature.
 
 Each feature file answers, from the user's view: what the feature is, how to reach it, how to drive it with the harness, and what observable end state proves it works. Use four H2 headings: `Sub-features`, `How to get to it (user POV)`, `Driving it with <harness>`, and `Gotchas`.
 
@@ -54,4 +53,4 @@ A skill that was never executed is a draft, not a deliverable. If you proved it 
 
 ## 5. Offer the maintenance loop
 
-Point the user to `/maintain-verification-skill` for keeping the map current as the app changes. Suggest a cadence only if they ask.
+Point the user to the maintain-verification-skill skill for keeping the map current as the app changes. Suggest a cadence only if they ask.

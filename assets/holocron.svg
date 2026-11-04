@@ -1,48 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="holocron-title holocron-desc">
   <title id="holocron-title">Holocron</title>
-  <desc id="holocron-desc">A faceted crystal holocron on a plinth, with a faint beam of light rising from its tip.</desc>
+  <desc id="holocron-desc">A faceted crystal holocron standing on a stepped plinth, with a glowing core and a faint beam of light rising from its tip.</desc>
   <defs>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#4fc3ff" stop-opacity="0.45"/>
+    <radialGradient id="bg" cx="50%" cy="45%" r="70%">
+      <stop offset="0%" stop-color="#16243f"/>
+      <stop offset="100%" stop-color="#05070d"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4fc3ff" stop-opacity="0.35"/>
       <stop offset="100%" stop-color="#4fc3ff" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffd27a" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#ff9f2e" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ff9f2e" stop-opacity="0"/>
+    </radialGradient>
     <linearGradient id="beam" x1="0" y1="1" x2="0" y2="0">
-      <stop offset="0%" stop-color="#4fc3ff" stop-opacity="0.4"/>
-      <stop offset="100%" stop-color="#4fc3ff" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#9fdcff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#9fdcff" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="facetLeft" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#d6f2ff"/>
+    <linearGradient id="fTopL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e8f8ff"/>
+      <stop offset="100%" stop-color="#5fb3e6"/>
+    </linearGradient>
+    <linearGradient id="fTopR" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8fd2f5"/>
       <stop offset="100%" stop-color="#2a6fa3"/>
     </linearGradient>
-    <linearGradient id="facetRight" x1="1" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#5fb3e6"/>
-      <stop offset="100%" stop-color="#0f2d4a"/>
+    <linearGradient id="fBodyL" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4aa3d9"/>
+      <stop offset="100%" stop-color="#16406a"/>
+    </linearGradient>
+    <linearGradient id="fBodyR" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a6fa3"/>
+      <stop offset="100%" stop-color="#0a1a2e"/>
+    </linearGradient>
+    <linearGradient id="plinth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22324f"/>
+      <stop offset="100%" stop-color="#0c1322"/>
     </linearGradient>
   </defs>
 
-  <rect width="800" height="600" fill="#0b0f1a"/>
-  <ellipse cx="400" cy="300" rx="260" ry="250" fill="url(#glow)"/>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <ellipse cx="400" cy="330" rx="300" ry="260" fill="url(#halo)"/>
 
-  <polygon points="385,118 415,118 470,20 330,20" fill="url(#beam)"/>
+  <!-- Projected beam -->
+  <polygon points="392,62 408,62 470,0 330,0" fill="url(#beam)"/>
 
-  <polygon points="400,110 345,190 345,410 400,480" fill="url(#facetLeft)"/>
-  <polygon points="400,110 455,190 455,410 400,480" fill="url(#facetRight)"/>
+  <!-- Crystal facets -->
+  <polygon points="400,60 300,200 400,200" fill="url(#fTopL)"/>
+  <polygon points="400,60 400,200 500,200" fill="url(#fTopR)"/>
+  <polygon points="300,200 400,200 400,500 300,400" fill="url(#fBodyL)"/>
+  <polygon points="400,200 500,200 500,400 400,500" fill="url(#fBodyR)"/>
 
-  <line x1="345" y1="250" x2="455" y2="250" stroke="#0b0f1a" stroke-opacity="0.45" stroke-width="2"/>
-  <line x1="345" y1="350" x2="455" y2="350" stroke="#0b0f1a" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Edges catch the light -->
+  <line x1="400" y1="60" x2="400" y2="500" stroke="#e8f8ff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="300" y1="200" x2="500" y2="200" stroke="#e8f8ff" stroke-opacity="0.35" stroke-width="1.5"/>
+  <line x1="300" y1="200" x2="300" y2="400" stroke="#e8f8ff" stroke-opacity="0.2" stroke-width="1.5"/>
+  <line x1="500" y1="200" x2="500" y2="400" stroke="#0a1a2e" stroke-opacity="0.5" stroke-width="1.5"/>
 
-  <g fill="#ffb84d" opacity="0.9">
-    <circle cx="372" cy="290" r="3"/>
-    <circle cx="386" cy="290" r="3"/>
-    <circle cx="400" cy="290" r="3"/>
-    <circle cx="414" cy="290" r="3"/>
-    <circle cx="428" cy="290" r="3"/>
-    <circle cx="379" cy="312" r="3"/>
-    <circle cx="393" cy="312" r="3"/>
-    <circle cx="407" cy="312" r="3"/>
-    <circle cx="421" cy="312" r="3"/>
+  <!-- Glowing core with projected script lines -->
+  <circle cx="400" cy="320" r="62" fill="url(#core)"/>
+  <g stroke="#ffd27a" stroke-width="3" stroke-linecap="round" opacity="0.9">
+    <line x1="370" y1="296" x2="430" y2="296"/>
+    <line x1="366" y1="314" x2="434" y2="314"/>
+    <line x1="374" y1="332" x2="426" y2="332"/>
+    <line x1="382" y1="350" x2="418" y2="350"/>
   </g>
+  <circle cx="400" cy="320" r="78" fill="none" stroke="#9fdcff" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 6"/>
 
-  <ellipse cx="400" cy="486" rx="110" ry="8" fill="none" stroke="#4fc3ff" stroke-opacity="0.5" stroke-width="2"/>
-  <rect x="330" y="490" width="140" height="18" rx="4" fill="#15223a"/>
+  <!-- Stepped plinth -->
+  <ellipse cx="400" cy="512" rx="150" ry="14" fill="#4fc3ff" fill-opacity="0.18"/>
+  <rect x="320" y="500" width="160" height="16" rx="3" fill="url(#plinth)"/>
+  <rect x="290" y="516" width="220" height="18" rx="3" fill="url(#plinth)"/>
+  <rect x="260" y="534" width="280" height="14" rx="3" fill="#0a1020"/>
 </svg>

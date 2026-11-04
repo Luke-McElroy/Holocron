@@ -1,14 +1,16 @@
-# Holocron commits only skills, the README, and the README assets.
+# Holocron commits only the skills, the README, the license files, and the README assets.
 # Git reads these rules top to bottom. Later rules can re-include earlier ones.
 
 # Ignore everything by default. This covers reference clones, local agent files, and tool logs.
 *
 
-# Keep this file and the project README.
+# Keep the project README, the license files, and this file.
 !.gitignore
 !README.md
+!LICENSE
+!NOTICE
 
-# Keep skills and their category READMEs.
+# Keep skills. Each skill is a folder under skills/ with a SKILL.md file.
 !skills/
 !skills/**
 

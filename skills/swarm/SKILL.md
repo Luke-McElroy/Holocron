@@ -1,7 +1,6 @@
 ---
 name: swarm
-description: "Fan out N parallel workers, drain them, and return one report. Use for /swarm, 'swarm this', or parallel coverage, races, gauntlets, and exploration."
-disable-model-invocation: true
+description: "Fan out N parallel workers, drain them, and return one report. Use for 'swarm this', or parallel coverage, races, gauntlets, and exploration."
 ---
 
 # Swarm
@@ -12,7 +11,7 @@ Run N independent workers in parallel and return one report. The orchestrator pl
 
 Use whatever your tool offers for this. Names differ by tool.
 
-- **Spawn:** start a worker with its own context from a self-contained brief. Sub-agents, a Task tool, or background tasks all qualify.
+- **Spawn:** start a worker with its own context from a self-contained brief. Sub-agents, a spawn or task call, or background tasks all qualify.
 - **Parallel:** run several workers at once. Background dispatch with a status check is ideal.
 - **Result:** read each worker's final report when it finishes.
 - **Isolation:** give writing workers a separate worktree or output directory. Use a cloud sandbox when the tool offers one.

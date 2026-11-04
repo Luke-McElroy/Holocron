@@ -1,7 +1,6 @@
 ---
 name: how
 description: "Use for \"how does X work\", code walkthroughs before changing something, and placement / ownership / layering questions (\"where should this live\", \"which package owns this\", \"is this the right layer\"). Explains subsystem architecture, runtime flow, onboarding mental models. Use why for motivation."
-disable-model-invocation: true
 ---
 
 # How
@@ -10,7 +9,7 @@ Answer "how does X work?" questions. Explain the code the way a senior engineer 
 
 ## Delegation
 
-Use sub-agents when your tool offers them. Each spawn is a read-only worker with a fresh context. Tools name this differently, such as a Task tool, a sub-agent call, or a background worker. Use a fast model for explorers and your strongest model for the explainer. If your setup names those models in a config file, use them. Otherwise, inherit the parent model. Match each worker's reasoning effort and speed to its job.
+Use sub-agents when your tool offers them. Each spawn is a read-only worker with a fresh context. Tools name this differently, such as a spawn call, a sub-agent call, or a background worker. Use a fast model for explorers and your strongest model for the explainer. If your setup names those models in a config file, use them. Otherwise, inherit the parent model. Match each worker's reasoning effort and speed to its job.
 
 If your tool has no sub-agents, run the same steps yourself, in order. Keep each step's notes separate, so the explainer step reads only the explorer findings.
 

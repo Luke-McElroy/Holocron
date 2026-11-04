@@ -1,7 +1,6 @@
 ---
 name: why
 description: "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Discovers available MCPs and queries each evidence category (source control, issue tracker, long-form docs, real-time chat, infrastructure observability, error tracking, product analytics warehouse) in parallel, then returns a cited read on decisions and tradeoffs. Use how for runtime behavior."
-disable-model-invocation: true
 ---
 
 # Why
@@ -24,7 +23,7 @@ Act as a careful, cautious, and precise investigator. Be honest about what you k
 
 The target is usually a piece of code, a pattern, a feature, or a named design decision. The question is usually a design rationale, a tradeoff, an edge case that motivated the code, an external constraint, dead code, or a broad history sweep.
 
-If the target is vague, such as "why do we do it this way?" with no referent, guess from the conversation: open files, recent edits, the cursor position, and what was just discussed. State your interpretation briefly so the user can redirect you, then continue.
+If the target is vague, such as "why do we do it this way?" with no referent, guess from the conversation: open files, recent edits, the files open in the editor, and what was just discussed. State your interpretation briefly so the user can redirect you, then continue.
 
 ## Step 2. Establish the code anchor
 
