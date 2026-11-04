@@ -173,7 +173,7 @@ Git tracks only the skills, this README, the license files, the README assets, a
 
 Holocron builds on two public projects. Both are MIT licensed. The full notices are in [NOTICE](NOTICE).
 
-- [P-Stack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan. The unslop, create-verification-skill, maintain-verification-skill, principle-prove-it-works, swarm, how, why, and bro skills come from P-Stack. Some are shorter or adapted. The unslop skill, the `how` templates, and the `why` templates have changed from P-Stack's text. The `why` templates and the create-verification feature-map example are copied as-is.
+- [P-Stack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan. The unslop, create-verification-skill, maintain-verification-skill, principle-prove-it-works, swarm, how, why, and bro skills come from P-Stack. Some are shorter or adapted. The `how` templates and the skill files have changed from P-Stack's text. The `why` reference files and the create-verification feature-map example are copied as-is.
 - [Ralph Loop](https://github.com/cursor/plugins/tree/main/ralph-loop) by Cursor. The ralph-loop skill comes from it, and agent-loop builds on its design.
 
 Matt Pocock's skills shaped how this repo is organized. No code or text from them is in this repo.
