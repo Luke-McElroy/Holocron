@@ -2,7 +2,10 @@
   <img src="assets/holocron-landscape.png" alt="A glowing blue holocron on a stone plinth in a dark, ancient hall, with a holographic network of data panels rising above it and a small robot drone nearby" width="100%">
 </p>
 
-<h1 align="center">Holocron</h1>
+<h1 align="center">
+  <img src="assets/icon.png" alt="Holocron icon: a glowing blue crystal cube with metal bands" width="72" align="absmiddle">
+  Holocron
+</h1>
 
 <p align="center"><strong>The few agent skills worth keeping.</strong><br>Short, plain, written by hand, and built to run in any agent harness.</p>
 
@@ -16,6 +19,10 @@
 </p>
 
 Holocron is a small, curated set of skills for coding agents. Each skill does one job well and names the situation where it helps. The skills are written to run in any harness that reads skill folders. The list changes slowly. Skills get cut as often as they get added.
+
+<p align="center">
+  <img src="assets/thumbnail.png" alt="A glowing blue holocron projecting a network of light above a stone plinth" width="480">
+</p>
 
 ## Quick start
 
