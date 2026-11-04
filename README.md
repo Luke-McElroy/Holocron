@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/holocron.svg" alt="A faceted crystal holocron on a stepped plinth, with a glowing core and a beam of light rising from its tip" width="720">
+  <img src="assets/holocron-landscape.png" alt="A glowing blue holocron on a stone plinth in a dark, ancient hall, with a holographic network of data panels rising above it and a small robot drone nearby" width="100%">
 </p>
 
 <h1 align="center">Holocron</h1>
