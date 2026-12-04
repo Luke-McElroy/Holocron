@@ -1,4 +1,4 @@
-# Holocron commits only the skills, the README, the license files, and the README assets.
+# Track the skill collection, documentation, checks, and README assets.
 # Git reads these rules top to bottom. Later rules can re-include earlier ones.
 
 # Ignore everything by default. This covers reference clones, local agent files, and tool logs.
@@ -17,3 +17,18 @@
 # Keep images used by the README.
 !assets/
 !assets/**
+
+# Keep documentation and dependency-free validation.
+!docs/
+!docs/**
+!scripts/
+!scripts/check_skills.py
+!tests/
+!tests/test_check_skills.py
+!.github/
+!.github/workflows/
+!.github/workflows/check.yml
+
+# Generated Python state is never part of a change.
+**/__pycache__/
+*.pyc
