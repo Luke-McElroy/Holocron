@@ -1,187 +1,75 @@
 <p align="center">
-  <img src="assets/holocron-landscape.png" alt="A glowing blue holocron on a stone plinth in a dark, ancient hall, with a holographic network of data panels rising above it and a small robot drone nearby" width="100%">
+  <img src="assets/holocron-landscape.png" alt="A blue holocron projecting illuminated records" width="100%">
 </p>
 
-<h1 align="center">
-  <img src="assets/icon.png" alt="Holocron icon: a glowing blue crystal cube with metal bands" width="72" align="absmiddle">
-  Holocron
-</h1>
+# Holocron
 
-<p align="center"><strong>The few agent skills worth keeping.</strong><br>Short, plain, written by hand, and built to run in any agent harness.</p>
+Seven skills for understanding code, proving changes, and keeping work small.
 
-<p align="center">
-  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4fc3ff.svg"></a>
-  <a href="#skills"><img alt="Skills: 10" src="https://img.shields.io/badge/skills-10-ffb84d.svg"></a>
-  <a href="#use-it-in-any-harness"><img alt="Harness: any" src="https://img.shields.io/badge/harness-any-9fdcff.svg"></a>
-  <a href="#why-holocron"><img alt="Written by hand" src="https://img.shields.io/badge/written%20by-hand-3ddc84.svg"></a>
-  <a href="https://github.com/Luke-McElroy/Holocron/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/Luke-McElroy/Holocron.svg"></a>
-  <a href="#status"><img alt="Status: early" src="https://img.shields.io/badge/status-early-lightgrey.svg"></a>
-</p>
-
-Holocron is a small, curated set of skills for coding agents. Each skill does one job well and names the situation where it helps. The skills are written to run in any harness that reads skill folders. The list changes slowly. Skills get cut as often as they get added.
-
-<p align="center">
-  <img src="assets/thumbnail.png" alt="A glowing blue holocron projecting a network of light above a stone plinth" width="480">
-</p>
-
-## Quick start
-
-1. Pick a skill from the list below.
-2. Copy its folder, such as `skills/unslop/`, into the skills folder your agent reads.
-3. Ask for it by name, or describe the situation. The agent loads the skill when the description matches.
-
-Restart the agent if it does not pick up a new skill.
+Holocron is a portable collection of agent playbooks, not an agent framework. Each skill has a specific trigger, a procedure, boundaries, and a result you can inspect. Use one without installing the rest.
 
 ## Skills
 
-| Skill | Use it when |
-| --- | --- |
-| [unslop](#unslop) | You need to remove AI writing patterns from a draft before people read it. |
-| [create-verification-skill](#create-verification-skill) | A project has no scripted way to prove that its app works. |
-| [maintain-verification-skill](#maintain-verification-skill) | The app changed, and the verification skill may no longer match it. |
-| [principle-prove-it-works](#principle-prove-it-works) | You are about to tell someone a task is done. |
-| [swarm](#swarm) | One job splits into many slices, or several approaches need a race. |
-| [agent-loop](#agent-loop) | A task needs the agent to repeat itself until a check passes. |
-| [ralph-loop](#ralph-loop) | You want a Ralph loop with a state file, a completion promise, and a limit. |
-| [how](#how) | You need to understand a subsystem before you change it. |
-| [why](#why) | You need the reason some code exists before you remove or change it. |
-| [bro](#bro) | The last answer was too technical. |
+| Skill | Use it when | Expected result |
+| --- | --- | --- |
+| [investigate](skills/investigate/SKILL.md) | You need to understand current behavior or the reason behind it. | A cited explanation that separates observation, recorded intent, and inference. |
+| [verify](skills/verify/SKILL.md) | You need to plan and prove a change. | Proportionate checks, recorded results, and explicit coverage gaps. |
+| [verification-skill](skills/verification-skill/SKILL.md) | A project needs a reusable app-verification playbook, or its existing one has drifted. | A project-local playbook and a record of journeys actually exercised. |
+| [simplify](skills/simplify/SKILL.md) | Working code is unnecessarily difficult to follow. | A scoped readability improvement with behavior-preservation evidence. |
+| [step-back](skills/step-back/SKILL.md) | Fixes and workarounds keep accumulating. | A decision on whether to continue or change direction. |
+| [write](skills/write/SKILL.md) | Technical prose needs drafting or revision. | A useful document that preserves meaning, precision, and uncertainty. |
+| [learn](skills/learn/SKILL.md) | A recurring problem deserves a lasting fix. | The smallest justified test, code, guidance, or workflow improvement, or no change. |
 
-### unslop
+`verify` checks today's change. `verification-skill` creates or maintains the project's reusable way to launch the app, drive user journeys, capture evidence, and clean up.
 
-Removes AI writing patterns from any text: AI vocabulary, em dashes, chatbot phrases, filler, and dense sentences. It has 28 numbered rules, each with examples.
+## Install only what you need
 
-- **Use it when:** a draft, doc, PR description, or post is about to go to a reader.
-- **Example prompt:** "Unslop this PR description."
-- **Needs:** nothing. It works on any text.
+Copy a skill's complete folder into a skill location your agent reads. For example, from this checkout:
 
-### create-verification-skill
-
-Generates a project-specific skill that launches your app, drives it the way a user would, and captures evidence. The generated skill has five steps: launch, doctor (a read-only health check), drive, evidence, and cleanup. It also builds a feature map with one file per user-facing feature. The generator runs the new skill once before it hands off.
-
-- **Use it when:** a repo has no scripted way to prove that its UI, CLI, or service behaves correctly.
-- **Example prompt:** "Create a verification skill for this repo."
-- **Needs:** a way to run the app locally and a way to drive it, such as a browser automation tool or a shell.
-
-### maintain-verification-skill
-
-Keeps a project's verification skill and feature map accurate. It reads the source for each feature, drives every feature live, sorts each problem as doc drift, a harness gap, or a product bug, and opens at most one pull request with proven fixes. Each run ends as `clean`, `changed`, or `blocked`.
-
-- **Use it when:** merges or weeks of changes may have made the feature map stale.
-- **Example prompt:** "Audit the verification skill against the last 30 commits."
-- **Needs:** read access to the source and a way to drive the app.
-
-### principle-prove-it-works
-
-Checks the real output before you report a task done. It favors the actual artifact over a proxy, such as "it compiles," a file timestamp, or an agent's own summary. It also asks for a deterministic script when one can rerun the check.
-
-- **Use it when:** you finish any task that changes behavior.
-- **Example prompt:** "Prove it works before you say it is done."
-- **Needs:** nothing extra.
-
-### swarm
-
-Fans out N parallel workers, each on its own slice or race arm, then returns one report. The orchestrator plans the slices, dispatches the workers, and checks each result. It drops results that lack the commit SHAs or method its brief names, and it records gaps instead of counting them as passes.
-
-- **Use it when:** coverage across many files or routes is needed, you want to race two approaches, or you want to explore an unknown area in parallel.
-- **Example prompt:** "Swarm this. Check all 40 API routes for missing auth."
-- **Needs:** sub-agents or background workers. Without them, the swarm runs one worker at a time and says so in the report.
-
-### agent-loop
-
-Runs the same task again after each turn until a check passes or a limit is reached. It works out how the current tool can loop. It uses the tool's own loop or turn-end hook when one exists. When none exists, it writes a short script that resumes the same session on each pass. As a last resort, the agent checks itself and keeps going within one turn.
-
-- **Use it when:** another skill needs a loop, or the user asks for repeated autonomous work.
-- **Example prompt:** "Loop on this migration until the test suite passes, with a limit of 15 passes."
-- **Needs:** a way to resume the same session. Without one, the loop starts cold on each pass, so the skill warns about it.
-
-### ralph-loop
-
-Defines a Ralph loop. It writes a state file with the task prompt, an iteration counter, a limit, and an optional completion promise. It then sends the same prompt back after each turn until the agent outputs the promise or the limit is reached. The skill uses agent-loop to run the loop.
-
-- **Use it when:** you want iterative, self-referential work with a clear finish line.
-- **Example prompt:** "Start a Ralph loop on the todo API, max 20 iterations, promise COMPLETE."
-- **Needs:** the same as agent-loop.
-
-### how
-
-Explains how a subsystem works, the way a senior engineer would explain it to someone who is joining the team. It produces an overview, key concepts, the flow step by step, where things live, and gotchas. Large subsystems get parallel explorers and one explainer. Small questions get one pass.
-
-- **Use it when:** you need to understand code before you change it, or you need to know where something should live.
-- **Example prompt:** "How does the sync queue retry failed jobs?"
-- **Needs:** read access to the code. Sub-agents speed up large subsystems but are not required.
-
-### why
-
-Finds the reasons behind code by searching its history: commits, pull requests, tickets, docs, chat, and error data. Each claim is graded as direct, supported, inferred, speculative, or unknown, and each one cites its source. Gaps appear in the answer rather than being filled with guesses.
-
-- **Use it when:** you want to know why code is shaped the way it is before you remove, rename, or rewrite it.
-- **Example prompt:** "Why do we retry this call three times?"
-- **Needs:** git and the GitHub CLI for history. Issue trackers, docs, and chat need their MCP servers. Without them, the answer lists those sources as gaps.
-
-### bro
-
-Restates your last message in plain language, with no jargon. It is one short instruction, and nothing else.
-
-- **Use it when:** the last answer used terms you do not want to parse.
-- **Example prompt:** "bro"
-- **Needs:** nothing.
-
-## Use it in any harness
-
-Each skill is a folder with a `SKILL.md` file. The file starts with a short header that gives the skill's name and says when to use it. The rest is plain instructions.
-
-The skills describe what the agent needs to do, not which tool names to call. A skill says "spawn a worker" or "run a loop," then explains how to do that with whatever the harness offers. When a feature is missing, the skill says what to do instead. For example, the swarm runs one worker at a time.
-
-Copy a skill into the skills folder your harness reads. Common folders include `.claude/skills/`, `.cursor/skills/`, and `.opencode/skills/`. Check your harness's docs if you use a different one.
-
-## Why Holocron
-
-Most skill collections are long. Many skills read like generic advice, and agents follow that advice without adding much. Holocron takes a narrower path.
-
-- **Few skills.** A skill stays only if it changes how work gets done.
-- **Plain writing.** Each skill passes the unslop rules before it lands.
-- **Concrete instructions.** Numbers, mechanisms, and named tools beat general advice.
-- **Short files.** Anything a reader would skip gets cut.
-- **Any harness.** Skills name what the agent needs to do. They do not depend on one vendor's tool names.
-
-## Writing a skill
-
-Every skill in this repo follows four rules.
-
-1. Open with what the skill does and when to use it.
-2. Run the unslop pass on the finished text. The rules live in [skills/unslop/SKILL.md](skills/unslop/SKILL.md).
-3. Keep the skill short. Cut any part a reader would skip.
-4. Create the skill as `skills/<skill-name>/SKILL.md`.
-
-## Repository layout
-
-```
-skills/
-  <skill-name>/
-    SKILL.md             The skill itself
-assets/                  Images used in this README
-LICENSE                  MIT license for Holocron
-NOTICE                   Copyright notices for the projects that Holocron builds on
+```sh
+mkdir -p /path/to/project/.opencode/skills
+cp -R skills/investigate /path/to/project/.opencode/skills/
 ```
 
-Every skill sits directly under `skills/`. There are no category folders.
+Check for an existing skill with the same name before copying. Review and merge deliberately rather than overwriting it. `simplify` and other common names may already be supplied by a plugin.
 
-Git tracks only the skills, this README, the license files, the README assets, and the `.gitignore` file. Everything else stays local.
+Common project locations are `.claude/skills/`, `.agents/skills/`, and `.opencode/skills/`, depending on the host. See [host compatibility](docs/compatibility.md) for the intended mappings and current test limits. Mention the skill by name in your request, using the host's supported invocation mechanism. A skill folder does not create a slash command in every tool.
 
-## Credits
+Example requests:
 
-Holocron builds on two public projects. Both are MIT licensed. The full notices are in [NOTICE](NOTICE).
+- "Use investigate to explain the retry behavior and what its history tells us."
+- "Use verify to plan checks for this cancellation fix, then run them after the edit."
+- "Use verification-skill to build a reusable way to exercise this CLI."
+- "Use learn to decide whether this bug needs a regression test or lasting guidance."
 
-- [P-Stack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan. The unslop, create-verification-skill, maintain-verification-skill, principle-prove-it-works, swarm, how, why, and bro skills come from P-Stack. Some are shorter or adapted. The `how` templates and the skill files have changed from P-Stack's text. The `why` reference files and the create-verification feature-map example are copied as-is.
-- [Ralph Loop](https://github.com/cursor/plugins/tree/main/ralph-loop) by Cursor. The ralph-loop skill comes from it, and agent-loop builds on its design.
+No installer, background process, external service, or model-specific configuration is required by this collection. Individual tasks may require tools and access that the agent must check before acting.
 
-Matt Pocock's skills shaped how this repo is organized. No code or text from them is in this repo.
+## Design rules
 
-## Status
+- One skill solves one recurring task. General advice alone does not earn a skill.
+- Procedures name capabilities, not a particular vendor's API or agent roles.
+- Independent workers are optional. Missing access is a stated limitation, not a reason to invent evidence.
+- Safety is part of each procedure. Preserve user edits, stay within scope, and get authorization for external side effects.
+- No skill authorizes indefinite retries, automatic publishing, or new dependencies by default.
 
-Early. Ten skills so far. Skills get cut as often as they get added.
+This revision replaces the earlier ten-skill collection. `how` and `why` become `investigate`; verification planning and proof become `verify`; creation and maintenance share `verification-skill`; writing cleanup becomes `write`. Autonomous loops, swarm orchestration, and the one-line `bro` instruction are not part of the core. Old versions remain in Git history. This does not change skills already installed on your machine.
 
-## License
+## Check a change
 
-Holocron is released under the [MIT License](LICENSE). Copyright notices for the material taken from P-Stack and Ralph Loop are in [NOTICE](NOTICE).
+Python 3.10 or newer is sufficient. No third-party Python packages are needed.
+
+```sh
+python3 scripts/check_skills.py
+python3 -m unittest discover -s tests -v
+git diff --check
+```
+
+The checker validates skill inventory, metadata, required sections, and local links. Its tests exercise malformed fixtures. Neither establishes that an agent will follow the prose correctly. [Scenario reviews](docs/scenario-reviews.md) record a separate review of the contracts, not a cross-host execution certification.
+
+When proposing a change, name the failure the skill addresses, keep its scope clear, and show what check or trial supports the change. Do not add a dependency merely to shorten the instructions.
+
+## Credits and license
+
+Holocron is MIT licensed. Its earlier collection adapted P-Stack by Lauren Tan and Ralph Loop by Cursor. This core rewrites and consolidates that material and draws design lessons from the locally reviewed Slim and Terax workflows. It does not bundle their tooling or promise their runtime behavior.
+
+See [NOTICE](NOTICE) for upstream copyright notices and the distinction between retained derivations and historical material. See [LICENSE](LICENSE) for Holocron's license.
