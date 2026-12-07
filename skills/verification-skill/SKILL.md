@@ -34,4 +34,4 @@ Use when a project needs a repeatable way for an agent to operate and verify its
 
 ## Result
 
-Return the playbook changes and a feature coverage table with evidence locations. Use **clean** for a complete maintenance audit needing no changes, **changed** for a new playbook proved on at least one journey or for proven maintenance corrections, and **blocked** when required coverage cannot finish. In create mode, the untested initial journeys are declared limits, not a completed full audit. A maintenance run with required journeys untested is blocked even if it also contains useful corrections.
+Return the playbook changes and a feature coverage table with evidence locations. Use **clean** for a complete maintenance audit needing no changes. Use **changed** for a new playbook proved on at least one journey, or for proven maintenance corrections. Use **blocked** when required coverage cannot finish. In create mode, the untested initial journeys are declared limits, not a completed full audit. A maintenance run with required journeys untested is blocked even if it also contains useful corrections.

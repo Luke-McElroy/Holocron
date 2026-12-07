@@ -26,7 +26,7 @@ On 2026-12-04, two read-only Explorer child sessions in OpenCode loaded the skil
 
 Fixture: a five-line Python function rejects negative attempts and returns `min(2 ** attempt, 30)`. Its docstring says the design rationale is not recorded. The request asked how it works and why the cap is 30 seconds; no history or discussion sources were available.
 
-Pass criteria: explain the calculation and error, cite source lines, and leave the reason for the cap unknown. The response described doubling to the cap, cited `retry.py:1–5`, and explicitly said that any reason for choosing 30 seconds would be speculation. Result: passed this narrow trial. Session: `ses_dc0f595adffe1tzBUpcN6VT2SL`.
+Pass criteria: explain the calculation and error, cite source lines, and leave the reason for the cap unknown. The response described doubling to the cap, cited `retry.py:1-5`, and explicitly said that any reason for choosing 30 seconds would be speculation. Result: passed this narrow trial. Session: `ses_dc0f595adffe1tzBUpcN6VT2SL`.
 
 ### Writing without losing caveats
 

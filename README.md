@@ -56,6 +56,9 @@ Then ask for it by name:
 - "Use investigate to explain the retry behavior and what its history tells us."
 - "Use verification-skill to build a reusable way to exercise this CLI."
 - "Use learn to decide whether this bug needs a regression test or lasting guidance."
+- "Use simplify to untangle this module now that the tests pass."
+- "Use step-back before adding another workaround for this flaky startup."
+- "Use write to draft these release notes without losing the caveats."
 
 If the agent does not pick up a new skill, restart it. If a skill with the same name already exists, review and merge deliberately rather than overwriting it. `simplify` and other common names may already be supplied by a plugin.
 
@@ -87,6 +90,8 @@ Most skill collections grow until no one reads them. This one is kept small on p
 - Independent workers are optional. Missing access is a stated limitation, not a reason to invent evidence.
 - Safety is part of each procedure. Preserve user edits, stay within scope, and get authorization for external side effects.
 - No skill authorizes indefinite retries, automatic publishing, or new dependencies by default.
+
+## What changed in this revision
 
 This revision replaced an earlier ten-skill collection. `how` and `why` become `investigate`; verification planning and proof become `verify`; creation and maintenance share `verification-skill`; writing cleanup becomes `write`. Autonomous loops, swarm orchestration, and the one-line `bro` instruction are not part of the core. Old versions remain in Git history. This does not change skills already installed on your machine.
 

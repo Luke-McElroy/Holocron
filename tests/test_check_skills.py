@@ -10,7 +10,8 @@ SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "check_skills.py"
 SPEC = importlib.util.spec_from_file_location("check_skills", SCRIPT)
 checker = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(checker)
-NAMES = {"investigate", "verify", "verification-skill", "simplify", "step-back", "write", "learn"}
+# Fixtures follow the checker's inventory so the two lists cannot drift.
+NAMES = checker.SKILLS
 
 
 def skill_text(name):
@@ -198,6 +199,17 @@ class CheckSkillsTests(unittest.TestCase):
             with self.subTest(count=count):
                 path.write_text(modified, encoding="utf-8")
                 self.assert_error(f"skills/verify/SKILL.md once (found {count})")
+
+    def test_readme_missing_skills_section(self):
+        path = self.root / "README.md"
+        path.write_text("# Repository\n\nNo table here.\n", encoding="utf-8")
+        self.assert_error("README.md: missing ## Skills section")
+
+    def test_readme_table_unexpected_reference(self):
+        path = self.root / "README.md"
+        text = path.read_text(encoding="utf-8")
+        path.write_text(text + "| [extra](skills/extra/SKILL.md) | Description |\n", encoding="utf-8")
+        self.assert_error("README.md: unexpected skills table reference: skills/extra/SKILL.md")
 
     def test_link_escape(self):
         self.change_skill("Do the work.", "[Outside](../../../outside.md)")
