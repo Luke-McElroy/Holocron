@@ -26,4 +26,4 @@ Use when understanding a subsystem, reviewing an unfamiliar change, or checking 
 
 ## Result
 
-Return an explanation with the relevant source locations, historical citations when used, and unresolved questions. State which conclusions are inferred. Do not claim exhaustive coverage when the investigation was bounded.
+Return an explanation with the relevant source locations, historical citations when used, and unresolved questions. Separate confirmed findings (source location, trigger, and observed behavior) from unconfirmed risks and inferred conclusions. Do not claim exhaustive coverage when the investigation was bounded.

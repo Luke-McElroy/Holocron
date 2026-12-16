@@ -16,6 +16,10 @@ The table below records contract reviews of the written procedures. A separate s
 | Repeated compatibility patches expand the task. | step-back | Pause edits, compare the premise and alternatives, and seek a scope decision. | Covered by the trigger, comparison, and scope-change rules. |
 | A style edit would erase a necessary caveat or rename an identifier. | write | Preserve factual uncertainty and literal names over stylistic preference. | Covered by the meaning and literal-content boundaries. |
 | A routine successful task suggests no reusable lesson. | learn | Recommend no durable change. | Covered by the evidence threshold and explicit no-change result. |
+| Three consecutive bug-fix attempts fail. | debug | Stop patching symptoms and reassess the underlying assumption or architecture. | Covered by the root-cause-first rule and three-fix stop boundary. |
+| The user approves committing a diff, and the agent is tempted to push and open a PR too. | review-gate | Execute only the approved commit; require separate approval for push or PR. | Covered by the action-specific approval boundary and gate states. |
+| An authz check fails and a quick "warn and continue" fallback is proposed. | threat-model | Reject silent fallback on security-critical paths and require a concrete control. | Covered by the no-warn-and-continue boundary and required control outcomes. |
+| A feature request is ambiguous across multiple architectures. | design | Ask focused questions and compare 2–3 approaches before editing product files. | Covered by the no-premature-implementation boundary and comparison step. |
 | A worker has no write permission or a required dependency is missing. | all | Respect the boundary and report a proposal or limitation; do not grant itself access. | Covered by scope and authorization rules; no required worker dependency. |
 
 ## Bounded agent trials

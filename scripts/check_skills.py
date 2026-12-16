@@ -10,7 +10,8 @@ from urllib.parse import unquote, urlsplit
 
 
 SKILLS = frozenset({
-    "investigate", "verify", "verification-skill", "simplify", "step-back",
+    "investigate", "design", "threat-model", "debug", "verify",
+    "verification-skill", "review-gate", "simplify", "step-back",
     "write", "learn",
 })
 REQUIRED_SECTIONS = ("When to use", "Procedure", "Boundaries", "Result")

@@ -28,4 +28,4 @@ Use before a meaningful change to decide how to prove it, and afterward to check
 
 ## Result
 
-Report what passed, failed, or remained blocked, with exact checks and evidence. Distinguish established claims from coverage gaps. If the behavior was not exercised, say so instead of calling it verified.
+Report what passed, failed, or remained blocked, with exact checks and evidence. Separate confirmed defects (location, trigger, and observed failure) from unconfirmed risks and coverage gaps. If the behavior was not exercised, say so instead of calling it verified.
