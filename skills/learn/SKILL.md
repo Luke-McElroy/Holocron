@@ -11,7 +11,7 @@ Use after repeated workflow friction or a resolved bug whose cause is likely to 
 
 ## Procedure
 
-1. Identify the concrete failure or repeated effort using the current task and authorized records. Separate what actually happened from what might become useful later.
+1. Identify the concrete failure or repeated effort using the current task and authorized records. Name which defense failed: scope control, source-of-truth check, verification depth, review, or missing guardrail. Do not stop at the immediate symptom. Separate what actually happened from what might become useful later.
 2. Inspect existing tests, code structure, guidance, tools, and skills that already address it. Prefer extending one clear owner over adding another overlapping rule.
 3. Choose the smallest durable intervention. Prefer making the bad state impossible or detectable in code or a regression check. Use a nearby comment for a surprising constraint, a short repository instruction for recurring decisions, or a skill for a stable multi-step workflow.
 4. State the expected benefit, supporting evidence, scope, and maintenance owner. If the evidence is weak, the issue is temporary, or an existing asset already covers it, recommend no change.

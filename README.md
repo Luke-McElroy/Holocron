@@ -8,13 +8,13 @@
 </h1>
 
 <p align="center">
-  <strong>Seven agent skills worth keeping.</strong><br>
+  <strong>Eleven agent skills worth keeping.</strong><br>
   Short, plain, written by hand, and portable across Claude Code, Codex, and OpenCode.
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4fc3ff.svg"></a>
-  <a href="#skills"><img alt="Skills: 7" src="https://img.shields.io/badge/skills-7-ffb84d.svg"></a>
+  <a href="#skills"><img alt="Skills: 11" src="https://img.shields.io/badge/skills-11-ffb84d.svg"></a>
   <a href="#run-it-in-any-harness"><img alt="Harness: any" src="https://img.shields.io/badge/harness-any-9fdcff.svg"></a>
   <a href="#why-holocron"><img alt="Written by hand" src="https://img.shields.io/badge/written%20by-hand-3ddc84.svg"></a>
   <a href="https://github.com/Luke-McElroy/Holocron/actions/workflows/check.yml"><img alt="Check skills" src="https://github.com/Luke-McElroy/Holocron/actions/workflows/check.yml/badge.svg"></a>
@@ -31,13 +31,17 @@ Holocron is a set of playbooks your coding agent follows instead of guessing. Ea
 
 | Skill | Use it when | You get |
 | --- | --- | --- |
-| [investigate](skills/investigate/SKILL.md) | You need to understand how code works, or why it was built that way. | A cited explanation that separates what the code does, what its authors said, and what is inference. |
-| [verify](skills/verify/SKILL.md) | You need a change proven before it is called done. | Checks sized to the risk, recorded evidence, and coverage gaps stated in plain view. |
+| [investigate](skills/investigate/SKILL.md) | You need to understand how code works, or why it was built that way. | A cited explanation that separates confirmed findings, documented rationale, unconfirmed risks, and inference. |
+| [design](skills/design/SKILL.md) | Requirements are ambiguous or multiple architectural paths exist. | Focused clarifying questions, two or three compared approaches with trade-offs, and a scoped design brief before coding. |
+| [threat-model](skills/threat-model/SKILL.md) | A change touches authentication, secrets, permissions, uploads, webhooks, or supply-chain boundaries. | Mapped assets, trust boundaries, prioritized threats, required controls, and concrete verification probes. |
+| [debug](skills/debug/SKILL.md) | A bug, crash, or test failure needs diagnosis before changing code. | A reproducible root-cause finding, a single-hypothesis check, and a minimal fix backed by a failing test. |
+| [verify](skills/verify/SKILL.md) | You need a change proven before it is called done. | Checks sized to the risk, recorded evidence, and confirmed defects separated from coverage gaps. |
 | [verification-skill](skills/verification-skill/SKILL.md) | A project needs a repeatable way to launch, drive, and prove its real app. | A project-local playbook plus a table of which user journeys were actually exercised. |
+| [review-gate](skills/review-gate/SKILL.md) | An agent-produced diff is ready to commit, push, open a pull request, or merge. | A concise review pack with fresh verification evidence and an explicit action-specific approval gate. |
 | [simplify](skills/simplify/SKILL.md) | Working code has become hard to follow. | A small, behavior-preserving readability change with the equivalence explained. |
 | [step-back](skills/step-back/SKILL.md) | Fixes and workarounds keep piling up. | A decision brief that says whether to continue or change direction, and names the next check. |
-| [write](skills/write/SKILL.md) | Technical prose needs drafting or a revision pass. | A document that keeps every fact, name, and caveat while dropping the filler. |
-| [learn](skills/learn/SKILL.md) | The same problem keeps costing you time. | The smallest durable fix, or an honest recommendation to change nothing. |
+| [write](skills/write/SKILL.md) | Technical prose needs drafting or a revision pass. | A document that keeps every fact, name, and caveat while dropping filler and AI-writing patterns. |
+| [learn](skills/learn/SKILL.md) | The same problem keeps costing you time. | The smallest durable fix for the failed defense, or an honest recommendation to change nothing. |
 
 `verify` checks today's change. `verification-skill` builds and maintains the project's reusable way to launch the app, drive user journeys, capture evidence, and clean up.
 
@@ -54,6 +58,10 @@ Then ask for it by name:
 
 - "Use verify to plan checks for this cancellation fix, then run them after the edit."
 - "Use investigate to explain the retry behavior and what its history tells us."
+- "Use design to compare two storage approaches before we edit the schema."
+- "Use threat-model before adding this webhook and token refresh flow."
+- "Use debug to isolate why the worker hangs on shutdown before patching it."
+- "Use review-gate to assemble a review pack before committing this diff."
 - "Use verification-skill to build a reusable way to exercise this CLI."
 - "Use learn to decide whether this bug needs a regression test or lasting guidance."
 - "Use simplify to untangle this module now that the tests pass."
@@ -78,7 +86,7 @@ Mention the skill by name in your request, using the host's supported invocation
 
 Most skill collections grow until no one reads them. This one is kept small on purpose.
 
-- **Seven skills, each earned.** A skill stays only if it changes how work gets done. Skills get cut as often as they get added.
+- **Small on purpose, every skill earned.** A skill stays only if it changes how work gets done. Skills get cut as often as they get added.
 - **Boundaries in writing.** Every skill states what it will not do. It preserves your edits, asks before external side effects, and reports blocked work instead of inventing evidence.
 - **Proof over confidence.** `verify` and `verification-skill` connect claims to inspectable evidence, and a checker with a test suite keeps the collection verifiable.
 - **Portable by design.** Procedures name capabilities, not one vendor's API. No skill requires another skill, a particular model, or a plugin.
@@ -111,6 +119,6 @@ When proposing a change, name the failure the skill addresses, keep its scope cl
 
 ## Credits and license
 
-Holocron is MIT licensed. Its earlier collection adapted P-Stack by Lauren Tan and Ralph Loop by Cursor. This core rewrites and consolidates that material and draws design lessons from the locally reviewed Slim and Terax workflows. It does not bundle their tooling or promise their runtime behavior.
+Holocron is MIT licensed. Its earlier collection adapted P-Stack by Lauren Tan and Ralph Loop by Cursor. This core rewrites and consolidates that material and draws design lessons from the locally reviewed Slim and Terax workflows as well as Spellbook and Superpowers. It does not bundle their tooling or promise their runtime behavior.
 
 See [NOTICE](NOTICE) for upstream copyright notices and the distinction between retained derivations and historical material. See [LICENSE](LICENSE) for Holocron's license.
