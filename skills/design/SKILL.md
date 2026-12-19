@@ -12,17 +12,17 @@ Use when requirements are underspecified, multiple architectural paths exist, or
 ## Procedure
 
 1. Inspect the relevant code, constraints, and existing patterns before asking questions so you do not ask what the repository already answers.
-2. Resolve blocking ambiguities by asking focused questions—ideally one decision at a time, with concrete options when useful—rather than dumping a long questionnaire.
-3. Present two or three distinct approaches with explicit trade-offs (complexity, maintainability, compatibility, and verification cost), and state your recommended option and why.
-4. Cut speculative scope ruthlessly: exclude hypothetical flexibility, extra abstractions, or future-proofing that the current task does not require.
-5. Once the direction is chosen, lay out the design concisely—key components, data or control flow, failure handling, and how it will be verified—and confirm alignment before editing code.
+2. Resolve blocking ambiguities by asking focused questions, ideally one decision at a time and with concrete options when useful. Avoid dumping a long questionnaire.
+3. Present two or three distinct approaches with explicit trade-offs: complexity, maintainability, compatibility, and verification cost. State your recommended option and why.
+4. Cut speculative scope. Exclude hypothetical flexibility, extra abstractions, and future-proofing that the current task does not require.
+5. Once the direction is chosen, write a short design: key components, data or control flow, failure handling, and verification plan. Confirm the design with the user before editing code.
 
 ## Boundaries
 
 - Do not start implementing or editing product files while the approach is still undecided.
 - Do not invent requirements, benchmarks, or external constraints that were not observed or stated by the user.
 - Respect existing repository architecture and conventions unless the user authorizes a broader structural change.
-- Stop refining once the design is concrete enough to implement and verify safely; avoid endless deliberation.
+- Stop refining once the design is concrete enough to implement and verify safely.
 
 ## Result
 

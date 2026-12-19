@@ -6,11 +6,11 @@ the core; its notice remains for attribution of the earlier collection.
 
 The core's simplify, step-back, verification, and learning designs were also
 informed by a local review of oh-my-opencode-slim and the user's Terax skill
-collection. Later additions (`debug`, `review-gate`, `threat-model`, `design`)
-and refinements to `investigate`, `verify`, `write`, and `learn` were informed
-by a review of Spellbook (`https://github.com/majiayu000/spellbook`, MIT) and
-Superpowers (`https://github.com/obra/superpowers`, MIT). No source text or
-implementation from those collections is bundled in this rewrite. These
+collection. A review of Spellbook (`https://github.com/majiayu000/spellbook`,
+MIT) and Superpowers (`https://github.com/obra/superpowers`, MIT) informed
+later additions (`debug`, `review-gate`, `threat-model`, `design`) and
+refinements to `investigate`, `verify`, `write`, and `learn`. Holocron bundles
+no source text or implementation from those collections in this rewrite. These
 acknowledgments do not imply endorsement.
 
 P-Stack source reviewed for the prior local imports:

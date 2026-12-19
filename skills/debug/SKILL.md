@@ -11,11 +11,11 @@ Use when investigating a bug, test failure, crash, or unexpected runtime behavio
 
 ## Procedure
 
-1. Read the full failure output—stack traces, error codes, logs, and environment context—before forming any theory.
-2. Reproduce the failure reliably and note the exact trigger and conditions. Check recent changes, configuration, and dependencies if the behavior regressed.
+1. Before forming a theory, read the full failure output: stack traces, error codes, logs, and environment context.
+2. Reproduce the failure on demand and note the exact trigger and conditions. Check recent changes, configuration, and dependencies if the behavior regressed.
 3. Trace the failing path backward to its source. Compare against a working case or similar code to isolate what differs.
 4. State one specific hypothesis ("the failure occurs because X") and run the smallest diagnostic check that can confirm or falsify it. Change one variable at a time; if the evidence contradicts the hypothesis, discard it and form a new one.
-5. Once the root cause is confirmed, write or run a failing test that captures the defect when practical, then implement the smallest single fix that addresses the root cause.
+5. Once the root cause is confirmed, write or run a failing test that captures the defect when practical. Then implement the smallest fix that addresses the root cause.
 6. Re-run the reproduction and relevant checks to confirm the fix and check for regressions. Remove temporary diagnostic logging before finishing.
 
 ## Boundaries
@@ -27,4 +27,4 @@ Use when investigating a bug, test failure, crash, or unexpected runtime behavio
 
 ## Result
 
-Report the reproduction, confirmed root cause with source locations, the minimal fix applied, and the checks run. If the bug could not be reproduced or the root cause remains unconfirmed, state what was ruled out and the next diagnostic step.
+Report the reproduction, confirmed root cause with source locations, the minimal fix you applied, and the checks you ran. If the bug could not be reproduced or the root cause remains unconfirmed, state what was ruled out and the next diagnostic step.

@@ -32,15 +32,15 @@ Holocron is a set of playbooks your coding agent follows instead of guessing. Ea
 | Skill | Use it when | You get |
 | --- | --- | --- |
 | [investigate](skills/investigate/SKILL.md) | You need to understand how code works, or why it was built that way. | A cited explanation that separates confirmed findings, documented rationale, unconfirmed risks, and inference. |
-| [design](skills/design/SKILL.md) | Requirements are ambiguous or multiple architectural paths exist. | Focused clarifying questions, 2–3 compared approaches with trade-offs, and a scoped design brief before coding. |
-| [threat-model](skills/threat-model/SKILL.md) | A change touches auth, secrets, permissions, uploads, webhooks, or supply-chain boundaries. | Mapped assets, trust boundaries, prioritized threats, required controls, and concrete verification probes. |
+| [design](skills/design/SKILL.md) | Requirements are ambiguous or multiple architectural paths exist. | Focused clarifying questions, two or three compared approaches with trade-offs, and a scoped design brief before coding. |
+| [threat-model](skills/threat-model/SKILL.md) | A change touches authentication, secrets, permissions, uploads, webhooks, or supply-chain boundaries. | Mapped assets, trust boundaries, prioritized threats, required controls, and concrete verification probes. |
 | [debug](skills/debug/SKILL.md) | A bug, crash, or test failure needs diagnosis before changing code. | A reproducible root-cause finding, a single-hypothesis check, and a minimal fix backed by a failing test. |
 | [verify](skills/verify/SKILL.md) | You need a change proven before it is called done. | Checks sized to the risk, recorded evidence, and confirmed defects separated from coverage gaps. |
 | [verification-skill](skills/verification-skill/SKILL.md) | A project needs a repeatable way to launch, drive, and prove its real app. | A project-local playbook plus a table of which user journeys were actually exercised. |
-| [review-gate](skills/review-gate/SKILL.md) | An agent-produced diff is ready to commit, push, open as a PR, or merge. | A concise review pack with fresh verification evidence and an explicit action-specific approval gate. |
+| [review-gate](skills/review-gate/SKILL.md) | An agent-produced diff is ready to commit, push, open a pull request, or merge. | A concise review pack with fresh verification evidence and an explicit action-specific approval gate. |
 | [simplify](skills/simplify/SKILL.md) | Working code has become hard to follow. | A small, behavior-preserving readability change with the equivalence explained. |
 | [step-back](skills/step-back/SKILL.md) | Fixes and workarounds keep piling up. | A decision brief that says whether to continue or change direction, and names the next check. |
-| [write](skills/write/SKILL.md) | Technical prose needs drafting or a revision pass. | A document that keeps every fact, name, and caveat while dropping filler and AI-writing tells. |
+| [write](skills/write/SKILL.md) | Technical prose needs drafting or a revision pass. | A document that keeps every fact, name, and caveat while dropping filler and AI-writing patterns. |
 | [learn](skills/learn/SKILL.md) | The same problem keeps costing you time. | The smallest durable fix for the failed defense, or an honest recommendation to change nothing. |
 
 `verify` checks today's change. `verification-skill` builds and maintains the project's reusable way to launch the app, drive user journeys, capture evidence, and clean up.
