@@ -18,6 +18,7 @@ Use before a meaningful change to decide how to prove it, and afterward to check
 5. If decisive evidence is missing, propose the smallest test fixture or diagnostic capability needed. Get approval before adding dependencies, persistent instrumentation, or changing scope solely for verification.
 6. Run the chosen checks against the settled change. Record commands, exit statuses, observations, and artifact locations. Inspect failures before attempting repairs; never weaken assertions to manufacture success.
 7. Recheck affected claims after subsequent edits. Reuse evidence only while its source, inputs, configuration, and relevant environment remain valid.
+8. For a check the current change adds or modifies, show that it fails on a known-bad input before you rely on a pass. Use a defective fixture or plant one defect in a throwaway copy under the environment-approved temp location. Keep passing evidence distinct from failing evidence. If demonstrating a failure is impractical, report that the check was never seen failing. Do not require mutation testing for every change or for unrelated existing checks.
 
 ## Boundaries
 
