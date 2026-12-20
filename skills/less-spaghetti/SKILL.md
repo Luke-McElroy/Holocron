@@ -1,9 +1,9 @@
 ---
-name: simplify
+name: less-spaghetti
 description: Reduce complexity in understood, working code while preserving behavior and keeping the change scoped.
 ---
 
-# Simplify
+# Less spaghetti
 
 ## When to use
 

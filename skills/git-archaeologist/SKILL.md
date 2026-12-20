@@ -1,9 +1,9 @@
 ---
-name: investigate
+name: git-archaeologist
 description: Explain how existing code works or why it was designed that way, using source and relevant history before proposing changes.
 ---
 
-# Investigate
+# Git archaeologist
 
 ## When to use
 

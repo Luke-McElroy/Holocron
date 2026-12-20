@@ -1,9 +1,9 @@
 ---
-name: review-gate
+name: you-shall-not-merge
 description: Assemble a concise pre-landing review pack with current verification evidence and require explicit action-specific approval before committing, pushing, or merging.
 ---
 
-# Review gate
+# You shall not merge
 
 ## When to use
 

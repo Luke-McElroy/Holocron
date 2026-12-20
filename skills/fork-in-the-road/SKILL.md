@@ -1,9 +1,9 @@
 ---
-name: design
+name: fork-in-the-road
 description: Refine an ambiguous feature or architectural change through focused questions and compared approaches before writing implementation code.
 ---
 
-# Design
+# Fork in the road
 
 ## When to use
 

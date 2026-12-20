@@ -1,9 +1,9 @@
 ---
-name: write
+name: docs-without-slop
 description: Draft or revise technical documents for a specific reader and task while preserving factual meaning, code, and necessary uncertainty.
 ---
 
-# Write
+# Docs without slop
 
 ## When to use
 
