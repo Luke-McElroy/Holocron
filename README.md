@@ -9,23 +9,38 @@
 
 <p align="center">
   <strong>Eleven agent skills worth keeping.</strong><br>
-  Short, plain, written by hand, and portable across Claude Code, Codex, and OpenCode.
+  Short, plain, and portable across Claude Code, Codex, and OpenCode.
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4fc3ff.svg"></a>
   <a href="#skills"><img alt="Skills: 11" src="https://img.shields.io/badge/skills-11-ffb84d.svg"></a>
-  <a href="#run-it-in-any-harness"><img alt="Harness: any" src="https://img.shields.io/badge/harness-any-9fdcff.svg"></a>
-  <a href="#why-holocron"><img alt="Written by hand" src="https://img.shields.io/badge/written%20by-hand-3ddc84.svg"></a>
+  <a href="#run-it-in-any-host"><img alt="Hosts: 3" src="https://img.shields.io/badge/hosts-3-9fdcff.svg"></a>
+  <a href="#why-holocron"><img alt="Proof over confidence" src="https://img.shields.io/badge/proof-over%20confidence-3ddc84.svg"></a>
   <a href="https://github.com/Luke-McElroy/Holocron/actions/workflows/check.yml"><img alt="Check skills" src="https://github.com/Luke-McElroy/Holocron/actions/workflows/check.yml/badge.svg"></a>
   <a href="https://github.com/Luke-McElroy/Holocron/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/Luke-McElroy/Holocron.svg"></a>
+</p>
+
+<p align="center">
+  <a href="#skills">Skills</a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="#run-it-in-any-host">Hosts</a> &nbsp;·&nbsp;
+  <a href="#why-holocron">Why Holocron</a> &nbsp;·&nbsp;
+  <a href="#check-a-change">Check a change</a>
 </p>
 
 <p align="center">
   <img src="assets/thumbnail.png" alt="A glowing blue holocron projecting a network of light" width="440">
 </p>
 
-Holocron is a set of playbooks your coding agent follows instead of guessing. Each skill fits on one page and names when to use it, the procedure to run, the boundaries it will not cross, and the result you can inspect. Copy one folder and ask for it by name. There is no installer, no background process, and no configuration.
+Holocron is a set of playbooks your coding agent follows instead of guessing. Each skill fits on one page and states four things:
+
+- when to use it
+- the procedure to run
+- the boundaries it will not cross
+- the result you can inspect
+
+Copy one folder and ask for it by name. There is no installer, no background process, and no configuration.
 
 ## Skills
 
@@ -63,7 +78,7 @@ Then ask for it by name:
 
 If the agent does not pick up a new skill, restart it. If a skill with the same name already exists, review and merge deliberately rather than overwriting it. Plugins may supply skills with similar names; review those before merging too.
 
-## Run it in any harness
+## Run it in any host
 
 Skills are folders with a `SKILL.md` file. Copy them into whichever location your host reads:
 
@@ -112,6 +127,6 @@ When proposing a change, name the failure the skill addresses, keep its scope cl
 
 ## Credits and license
 
-Holocron is MIT licensed. Its earlier collection adapted P-Stack by Lauren Tan and Ralph Loop by Cursor. This core rewrites and consolidates that material and draws design lessons from the locally reviewed Slim and Terax workflows as well as Spellbook and Superpowers. It does not bundle their tooling or promise their runtime behavior.
+Holocron is MIT licensed. It is one person's opinionated take on agent skills, not a general-purpose collection. The selection draws on Lauren Tan's P-Stack, Matt Pocock's skills, and Spellbook by majiayu000, along with Slim, Terax, Superpowers, 100x-engineer-skill, and Andrej Karpathy's skills. Holocron keeps what earned a place here, cuts the rest, and rewrites the material in its own words. It bundles no tooling from those projects and promises none of their runtime behavior.
 
 See [NOTICE](NOTICE) for upstream copyright notices and the distinction between retained derivations and historical material. See [LICENSE](LICENSE) for Holocron's license.
