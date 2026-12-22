@@ -1,9 +1,9 @@
 ---
-name: learn
+name: never-again
 description: Turn a resolved recurring problem or costly non-obvious failure into the smallest durable improvement, or recommend no change.
 ---
 
-# Learn
+# Never again
 
 ## When to use
 

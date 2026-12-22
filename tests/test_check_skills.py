@@ -39,10 +39,10 @@ class CheckSkillsTests(unittest.TestCase):
             encoding="utf-8",
         )
 
-    def skill(self, name="verify"):
+    def skill(self, name="show-me-the-receipts"):
         return self.root / "skills" / name / "SKILL.md"
 
-    def change_skill(self, before, after, name="verify"):
+    def change_skill(self, before, after, name="show-me-the-receipts"):
         path = self.skill(name)
         text = path.read_text(encoding="utf-8")
         self.assertIn(before, text)
@@ -58,22 +58,22 @@ class CheckSkillsTests(unittest.TestCase):
     def test_missing_skill_directory(self):
         self.skill().unlink()
         self.skill().parent.rmdir()
-        self.assert_error("skills/verify: missing skill directory")
+        self.assert_error("skills/show-me-the-receipts: missing skill directory")
 
     def test_missing_skill_file(self):
         self.skill().unlink()
-        self.assert_error("skills/verify/SKILL.md: cannot read file")
+        self.assert_error("skills/show-me-the-receipts/SKILL.md: cannot read file")
 
     def test_extra_skill_directory(self):
         (self.root / "skills" / "extra").mkdir()
         self.assert_error("skills/extra: unexpected skill directory")
 
     def test_name_mismatch(self):
-        self.change_skill("name: verify", "name: wrong")
-        self.assert_error("name must be verify")
+        self.change_skill("name: show-me-the-receipts", "name: wrong")
+        self.assert_error("name must be show-me-the-receipts")
 
     def test_duplicate_key(self):
-        self.change_skill("name: verify", "name: verify\nname: verify")
+        self.change_skill("name: show-me-the-receipts", "name: show-me-the-receipts\nname: show-me-the-receipts")
         self.assert_error("duplicate frontmatter key: name")
 
     def test_empty_description(self):
@@ -87,7 +87,7 @@ class CheckSkillsTests(unittest.TestCase):
     def test_malformed_frontmatter(self):
         for replacement in ("description: |\n  multiline", "description: 'unclosed", "description missing colon"):
             with self.subTest(replacement=replacement):
-                self.skill().write_text(skill_text("verify").replace(
+                self.skill().write_text(skill_text("show-me-the-receipts").replace(
                     "description: 'Use when it''s useful.'", replacement), encoding="utf-8")
                 self.assert_error("frontmatter" if "colon" in replacement else "malformed")
 
@@ -159,7 +159,7 @@ class CheckSkillsTests(unittest.TestCase):
         path = self.skill().parent / "references" / "guide.md"
         path.parent.mkdir()
         path.write_text("[Other](missing.md)\n", encoding="utf-8")
-        self.assert_error("skills/verify/references/guide.md: broken link: missing.md")
+        self.assert_error("skills/show-me-the-receipts/references/guide.md: broken link: missing.md")
 
     def test_supporting_markdown_decode_error(self):
         path = self.root / "docs" / "bad.md"
@@ -188,17 +188,17 @@ class CheckSkillsTests(unittest.TestCase):
             (self.skill().parent / "references").symlink_to(outside_path, target_is_directory=True)
             errors = checker.validate(self.root)
             self.assertTrue(any("docs/external.md: path escapes repository" in e for e in errors), errors)
-            self.assertTrue(any("skills/verify/references: path escapes repository" in e for e in errors), errors)
+            self.assertTrue(any("skills/show-me-the-receipts/references: path escapes repository" in e for e in errors), errors)
             self.assertFalse(any("broken link: missing.md" in e for e in errors), errors)
 
     def test_readme_table_missing_or_duplicate(self):
         path = self.root / "README.md"
         original = path.read_text(encoding="utf-8")
-        row = "| [verify](skills/verify/SKILL.md) | Description |"
+        row = "| [show-me-the-receipts](skills/show-me-the-receipts/SKILL.md) | Description |"
         for modified, count in ((original.replace(row, ""), 0), (original + row + "\n", 2)):
             with self.subTest(count=count):
                 path.write_text(modified, encoding="utf-8")
-                self.assert_error(f"skills/verify/SKILL.md once (found {count})")
+                self.assert_error(f"skills/show-me-the-receipts/SKILL.md once (found {count})")
 
     def test_readme_missing_skills_section(self):
         path = self.root / "README.md"
@@ -232,7 +232,7 @@ class CheckSkillsTests(unittest.TestCase):
         result = subprocess.run([sys.executable, str(SCRIPT), str(self.root)],
                                 cwd=self.root, capture_output=True, text=True)
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("skills/verify/SKILL.md", result.stderr)
+        self.assertIn("skills/show-me-the-receipts/SKILL.md", result.stderr)
 
     def test_cli_default_root_is_script_parent_not_cwd(self):
         script = self.root / "scripts" / "check_skills.py"

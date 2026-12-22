@@ -4,19 +4,21 @@ writing workflows that descended from P-Stack. Its notice is retained below.
 Ralph Loop's skills and implementation guidance are no longer distributed in
 the core; its notice remains for attribution of the earlier collection.
 
-The core's simplify, step-back, verification, and learning designs were also
-informed by a local review of oh-my-opencode-slim and the user's Terax skill
-collection. Holocron's `review-gate` and `threat-model` skills are condensed
-from Spellbook's `review-gate` and `security-threat-model` skills
+The core's complexity reduction, reassessment, verification, and learning
+designs were also informed by a local review of oh-my-opencode-slim and the
+user's Terax skill collection. Holocron's `you-shall-not-merge` and
+`trust-no-one` skills are condensed from Spellbook's `review-gate` and
+`security-threat-model` skills
 (`https://github.com/majiayu000/spellbook`, MIT). Spellbook and Superpowers
-(`https://github.com/obra/superpowers`, MIT) also informed `debug`, `design`,
-and refinements to `investigate`, `verify`, `write`, and `learn`. Holocron
+(`https://github.com/obra/superpowers`, MIT) also informed `ducktective`,
+`fork-in-the-road`, and refinements to `git-archaeologist`,
+`show-me-the-receipts`, `docs-without-slop`, and `never-again`. Holocron
 bundles no source text or implementation from Superpowers. The Spellbook
 license and permission notice appear below. These acknowledgments do not imply
 endorsement.
 
-Holocron's verify, debug, and review-gate guidance also adapts concepts from
-Dead Internet Studios' 100x-engineer-skill
+Holocron's show-me-the-receipts, ducktective, and you-shall-not-merge
+guidance also adapts concepts from Dead Internet Studios' 100x-engineer-skill
 (`https://github.com/DeadInternetStudios/100x-engineer-skill`, commit
 88ee022d5c5b5bf80f83d4b0f858235fe85b9fd2, MIT) and from
 `https://github.com/multica-ai/andrej-karpathy-skills` at commit

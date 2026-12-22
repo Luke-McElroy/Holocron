@@ -1,9 +1,9 @@
 ---
-name: step-back
+name: zoom-out
 description: Reassess the goal and assumptions when failed fixes, workarounds, or parallel replacement paths keep accumulating.
 ---
 
-# Step back
+# Zoom out
 
 ## When to use
 

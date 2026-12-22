@@ -1,9 +1,9 @@
 ---
-name: threat-model
+name: trust-no-one
 description: Map assets, actors, trust boundaries, threats, and required controls before implementing or approving security-sensitive changes.
 ---
 
-# Threat model
+# Trust no one
 
 ## When to use
 

@@ -10,9 +10,9 @@ from urllib.parse import unquote, urlsplit
 
 
 SKILLS = frozenset({
-    "investigate", "design", "threat-model", "debug", "verify",
-    "verification-skill", "review-gate", "simplify", "step-back",
-    "write", "learn",
+    "git-archaeologist", "fork-in-the-road", "trust-no-one", "ducktective",
+    "show-me-the-receipts", "test-drive", "you-shall-not-merge",
+    "less-spaghetti", "zoom-out", "docs-without-slop", "never-again",
 })
 REQUIRED_SECTIONS = ("When to use", "Procedure", "Boundaries", "Result")
 HEADING = re.compile(r"^ {0,3}(#{1,6})\s+(.+?)\s*#*\s*$")

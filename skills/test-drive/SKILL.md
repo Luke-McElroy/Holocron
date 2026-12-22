@@ -1,9 +1,9 @@
 ---
-name: verification-skill
+name: test-drive
 description: Create or maintain a project-local playbook for launching an app, driving user journeys, and preserving verification evidence.
 ---
 
-# Verification skill
+# Test drive
 
 ## When to use
 
@@ -13,7 +13,7 @@ Use when a project needs a repeatable way for an agent to operate and verify its
 
 1. Choose **create** or **maintain**. Locate the project's existing verification playbook and skill discovery convention. Ask if several targets fit. Do not overwrite an existing playbook to start fresh.
 2. Inspect startup commands, supported user interfaces, authentication, fixtures, and available driving tools. Check isolation for ports, profiles, data, and accounts. If the baseline is broken, report it; product repairs are a separate scope.
-3. In create mode, write a project-local `verify-<app>/SKILL.md` and a `features/README.md` index linking a small initial set of user journeys. In maintain mode, compare each mapped journey with current source and identify changed entry points or prerequisites.
+3. In create mode, write a project-local `test-drive-<app>/SKILL.md` and a `features/README.md` index linking a small initial set of user journeys. In maintain mode, compare each mapped journey with current source and identify changed entry points or prerequisites.
 4. Ground the playbook in actual commands and selectors. Include these sections:
    - **Launch:** start an isolated usable instance, including required seed data. Define readiness, not just process liveness.
    - **Doctor:** check instance ownership, version, readiness, and access without changing state.

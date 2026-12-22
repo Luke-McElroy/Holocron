@@ -1,9 +1,9 @@
 ---
-name: verify
+name: show-me-the-receipts
 description: Plan and run proportionate checks that connect a change's intended behavior to inspectable evidence before reporting it complete.
 ---
 
-# Verify
+# Show me the receipts
 
 ## When to use
 

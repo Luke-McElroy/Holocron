@@ -1,9 +1,9 @@
 ---
-name: debug
+name: ducktective
 description: Diagnose a bug or unexpected behavior from evidence before changing code, using a single testable hypothesis and a failing reproduction.
 ---
 
-# Debug
+# Ducktective
 
 ## When to use
 
