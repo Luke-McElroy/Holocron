@@ -88,16 +88,16 @@ Skills are folders with a `SKILL.md` file. Copy them into whichever location you
 | Codex | `.agents/skills/` |
 | OpenCode | `.opencode/skills/` |
 
-Mention the skill by name in your request, using the host's supported invocation mechanism. See [host compatibility](docs/compatibility.md) for the mappings, capability fallbacks, and current test limits.
+Mention the skill by name in your request. See [host compatibility](docs/compatibility.md) for the mappings, capability fallbacks, and current test limits.
 
 ## Why Holocron
 
-Most skill collections grow until no one reads them. This one is kept small on purpose.
+This collection is kept small on purpose.
 
 - **Small on purpose, every skill earned.** A skill stays only if it changes how work gets done. Skills get cut as often as they get added.
 - **Boundaries in writing.** Every skill states what it will not do. It preserves your edits, asks before external side effects, and reports blocked work instead of inventing evidence.
-- **Proof over confidence.** `show-me-the-receipts` and `test-drive` connect claims to inspectable evidence, and a checker with a test suite keeps the collection verifiable.
-- **Portable by design.** Procedures name capabilities, not one vendor's API. No skill requires another skill, a particular model, or a plugin.
+- **Proof over confidence.** `show-me-the-receipts` and `test-drive` require checks whose output you can inspect. A checker with a test suite keeps the collection itself verifiable.
+- **Portable by design.** No skill requires another skill, a particular model, or a plugin.
 
 ## Design rules
 
@@ -109,7 +109,7 @@ Most skill collections grow until no one reads them. This one is kept small on p
 
 ## What changed in this revision
 
-This revision replaced an earlier ten-skill collection. `how` and `why` become `git-archaeologist`; verification planning and proof become `show-me-the-receipts`; creation and maintenance share `test-drive`; writing cleanup becomes `docs-without-slop`. Autonomous loops, swarm orchestration, and the one-line `bro` instruction are not part of the core. Old versions remain in Git history. This does not change skills already installed on your machine.
+This revision replaced an earlier ten-skill collection. `how` and `why` became `git-archaeologist`. Verification planning and proof became `show-me-the-receipts`. Launching an app and proving it works became `test-drive`. Writing cleanup became `docs-without-slop`. Autonomous loops, swarm orchestration, and the one-line `bro` instruction are not part of the core. Old versions remain in Git history. This does not change skills already installed on your machine.
 
 ## Check a change
 
